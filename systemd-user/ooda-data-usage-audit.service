@@ -4,5 +4,9 @@ Description=OODA provider usage reconciliation and coverage audit
 [Service]
 Type=oneshot
 Environment=OODA_DATA_USAGE_DISABLE=1
+# 27-nov-2026 (BUG-20261127-001, Codex r1): RESUMEN en runs.jsonl (record_run.sh lo lee de OODA_RUN_LOG).
+Environment=OODA_RUN_LOG=%h/nanoclaw-v2/logs/ops/data-usage-audit.log
+StandardOutput=append:%h/nanoclaw-v2/logs/ops/data-usage-audit.log
+StandardError=append:%h/nanoclaw-v2/logs/ops/data-usage-audit.log
 ExecStart=/usr/bin/python3 /home/nanoclaw/nanoclaw-v2/groups/telegram_inversiones/scripts/data_usage_reconcile.py
 TimeoutStartSec=120
