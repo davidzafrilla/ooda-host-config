@@ -1,5 +1,5 @@
 [Unit]
-Description=OODA — opsfix EN SOMBRA: un HIGH sin resolver del supervisor → diagnóstico y fix (Claude) + revisión (Codex) en contenedor ooda-opsfix, rama local sin push y propuesta de Pol a David, 24-nov-2026 (scripts/ops/opsfix_run.py)
+Description=OODA — opsfix: un HIGH sin resolver del supervisor → diagnóstico y fix (Claude, contenedor ooda-opsfix) + revisión (Codex, en el host con perfil propio), propuesta de Pol a David, 24-nov-2026 (scripts/ops/opsfix_run.py)
 OnFailure=ooda-onfailure@%N.service
 
 [Service]
@@ -18,8 +18,9 @@ EnvironmentFile=-%h/.config/ooda/opsfix.env
 ExecStartPre=-%h/nanoclaw-v2/scripts/ops/record_run.sh start %n
 Nice=10
 ExecStart=/usr/bin/python3 -P %h/nanoclaw-v2/scripts/ops/opsfix_run.py
-# si systemd corta la pasada, matar el cliente docker no para el contenedor: se borran los de la etiqueta propia
-ExecStopPost=-/bin/sh -c 'docker ps -aq --filter label=ooda-opsfix=1 | xargs -r docker rm -f'
+# si systemd corta la pasada, matar el cliente no para el contenedor ni la revisión de Codex del host: --cleanup los
+# borra, solo con opsfix.lock libre (no toca lo de otra pasada que tenga el cerrojo; 26-nov-2026, Codex r3-r4)
+ExecStopPost=-/usr/bin/python3 -P %h/nanoclaw-v2/scripts/ops/opsfix_run.py --cleanup
 ExecStopPost=-%h/nanoclaw-v2/scripts/ops/record_run.sh end %n
 Environment=OODA_RUN_LOG=%h/nanoclaw-v2/logs/ops/opsfix.log
 StandardOutput=append:%h/nanoclaw-v2/logs/ops/opsfix.log

@@ -3,11 +3,12 @@ Description=Publish released study views and operational status; no simulation o
 
 [Service]
 Type=oneshot
-WorkingDirectory=%h/nanoclaw-v2/data/signal-floor-followup-runtime
+WorkingDirectory=%h/nanoclaw-v2/data/signal-floor-followup-runtime-scrip-v1
+Environment=PYTHONPATH=%h/nanoclaw-v2/data/signal-floor-followup-runtime-scrip-v1/scripts
 UMask=0077
 NoNewPrivileges=true
 PrivateTmp=true
 Nice=10
 TimeoutStartSec=600
-ExecStart=/usr/bin/python3 %h/nanoclaw-v2/data/signal-floor-followup-runtime/scripts/publish_signal_floor_studies.py --config %h/nanoclaw-v2/data/signal-floor-followup-runtime/config/catalog_sources.json --output %h/nanoclaw-v2/groups/telegram_inversiones/data/study_catalog
+ExecStart=/usr/bin/python3 %h/nanoclaw-v2/data/signal-floor-followup-runtime-scrip-v1/scripts/publish_signal_floor_studies.py --config %h/nanoclaw-v2/data/signal-floor-followup-runtime-scrip-v1/config/catalog_sources.json --output %h/nanoclaw-v2/groups/telegram_inversiones/data/study_catalog
 
