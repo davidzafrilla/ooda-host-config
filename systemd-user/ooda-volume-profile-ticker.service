@@ -1,0 +1,21 @@
+[Unit]
+Description=OODA TO-BE — perfil intradía de volumen por ticker (sombra del volume_ratio, BUG-20260925-004)
+# 2-dic-2026: escribe ~/nanoclaw-v2/groups/telegram_inversiones/data/volume_profile_ticker.json desde fact_ohlcv_1min
+# (solo lectura). data_market.py lo usa SOLO para registrar la sombra; el gate de entrada no lo lee.
+# Al instalar: drop-ins 50-run-record.conf y onfailure.conf como los de ooda-ohlcv-aggregates y ./sync.sh en
+# ~/ooda-host-config.
+OnFailure=ooda-onfailure@%N.service
+
+[Service]
+NoNewPrivileges=true
+Type=oneshot
+WorkingDirectory=/home/nanoclaw/ooda-tobe
+EnvironmentFile=/home/nanoclaw/ooda-tobe/.env
+ExecStartPre=-/home/nanoclaw/nanoclaw-v2/scripts/ops/record_run.sh start %n
+ExecStart=/home/nanoclaw/ooda-tobe/venv/bin/python scripts/export_volume_profile_ticker.py
+ExecStopPost=-/home/nanoclaw/nanoclaw-v2/scripts/ops/record_run.sh end %n
+Environment=OODA_RUN_LOG=/home/nanoclaw/ooda-tobe/logs/volume-profile-ticker.log
+StandardOutput=append:/home/nanoclaw/ooda-tobe/logs/volume-profile-ticker.log
+StandardError=append:/home/nanoclaw/ooda-tobe/logs/volume-profile-ticker.log
+TimeoutStartSec=3900
+SuccessExitStatus=3

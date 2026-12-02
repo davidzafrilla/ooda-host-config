@@ -1,0 +1,9 @@
+[Unit]
+Description=OODA TO-BE — perfil intradía por ticker (antes de la apertura europea; la catch-up 1m acaba hacia las 07:16)
+
+[Timer]
+OnCalendar=Mon..Fri 08:20 Europe/Madrid
+Persistent=true
+
+[Install]
+WantedBy=timers.target
